@@ -1,6 +1,6 @@
-# KANNA — Cross-Platform AI Automation Assistant
+# KANNA CODE — Cross-Platform AI Automation Assistant
 
-**KANNA** is a security-first, cross-platform AI productivity and automation assistant built with **Flutter/Dart** (Android, iOS, Windows, Linux, macOS), **Python FastAPI**, **PostgreSQL / SQLite**, **OAuth 2.0 + PKCE**, and the **Model Context Protocol (MCP)**.
+**KANNA CODE** is a security-first, cross-platform AI productivity and automation assistant built with **Flutter/Dart** (Android, iOS, Windows, Linux, macOS), **Python FastAPI**, **PostgreSQL / SQLite**, **OAuth 2.0 + PKCE**, and the **Model Context Protocol (MCP)**.
 
 Users issue natural language commands such as:
 - *"Prepare my daily plan using Gmail, Calendar and GitHub."*

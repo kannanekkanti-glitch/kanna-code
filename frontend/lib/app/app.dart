@@ -32,7 +32,7 @@ class _KannaAppState extends State<KannaApp> {
       animation: _controller,
       builder: (context, _) {
         return MaterialApp(
-          title: 'KANNA — AI Automation Assistant',
+          title: 'KANNA CODE — AI Automation Assistant',
           debugShowCheckedModeBanner: false,
           theme: KannaTheme.light(),
           darkTheme: KannaTheme.dark(),

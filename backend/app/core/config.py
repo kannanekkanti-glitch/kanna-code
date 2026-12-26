@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    app_name: str = "KANNA"
+    app_name: str = "KANNA CODE"
     app_env: str = "development"
     app_secret_key: str = secrets.token_urlsafe(48)
     encryption_key: str = ""

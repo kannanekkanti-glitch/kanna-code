@@ -42,7 +42,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="KANNA AI Automation API",
+        title="KANNA CODE API",
         version="1.0.0",
         description="Cross-platform AI productivity & MCP automation backend with strict permission enforcement.",
         lifespan=lifespan,
