@@ -12,10 +12,10 @@ Pre-built binaries are automatically compiled for every platform by GitHub Actio
 | Platform | Download | Notes |
 | --- | --- | --- |
 | **Web (Instant)** | [Open Live App](https://kanna-code.vercel.app) | Runs immediately in any browser (API Docs: [`/docs`](https://kanna-code.vercel.app/docs)) |
-| **Android** | [Download `KANNA-CODE-android.apk`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-android.apk) | Android APK (arm64/arm/x86_64 release build) |
-| **Windows (x64)** | [Download `KANNA-CODE-windows.zip`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-windows.zip) | Extract ZIP and run `kanna.exe` |
-| **macOS** | [Download `KANNA-CODE-macos.zip`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-macos.zip) | Extract ZIP and open the `.app` bundle |
-| **Linux (x64)** | [Download `KANNA-CODE-linux.tar.gz`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-linux.tar.gz) | Extract with `tar -xzf` and run `./kanna` |
+| **Windows (x64)** | [KANNA-Code-1.0.0-x64.exe](https://github.com/kannanekkanti-glitch/kanna-code/releases/download/v1.0.0/KANNA-Code-1.0.0-x64.exe) | Single-file Windows installer (Inno Setup) |
+| **macOS (DMG)** | [KANNA-Code-1.0.0-macOS.dmg](https://github.com/kannanekkanti-glitch/kanna-code/releases/download/v1.0.0/KANNA-Code-1.0.0-macOS.dmg) | Drag **KANNA CODE** to Applications |
+| **Android (APK)** | [KANNA-Code-1.0.0-android.apk](https://github.com/kannanekkanti-glitch/kanna-code/releases/download/v1.0.0/KANNA-Code-1.0.0-android.apk) | Android release APK |
+| **Linux (x64)** | [KANNA-Code-1.0.0-x64.tar.gz](https://github.com/kannanekkanti-glitch/kanna-code/releases/download/v1.0.0/KANNA-Code-1.0.0-x64.tar.gz) | Extract with `tar -xzf` and run `./kanna` |
 
 - **All Releases & Checksums**: https://github.com/kannanekkanti-glitch/kanna-code/releases
 - **Build Status / Logs**: https://github.com/kannanekkanti-glitch/kanna-code/actions/workflows/build-releases.yml

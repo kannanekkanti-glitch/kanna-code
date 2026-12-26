@@ -55,6 +55,11 @@ def _extract_topic(text: str) -> str:
     return "Follow-up"
 
 
+def _smart_title(text: str) -> str:
+    """Title-cases words without capitalizing apostrophe suffixes (e.g. Tomorrow's, not Tomorrow'S)."""
+    return re.sub(r"\b([a-zA-Z])([a-zA-Z']*)", lambda m: m.group(1).upper() + m.group(2).lower(), text)
+
+
 def _extract_quoted_text(text: str) -> Optional[str]:
     match = re.search(r"[\"“]([^\"”]+)[\"”]", text)
     return match.group(1).strip() if match else None
@@ -139,7 +144,7 @@ def deterministic_plan(
     # Send email (WRITE — requires approval)
     if re.search(r"\bsend\s+(an?\s+)?email\b", lower) or ("email" in lower and "send" in lower and "draft" not in lower):
         recipient = str(ctx.get("to") or _extract_recipient(cmd_clean))
-        topic = str(ctx.get("subject") or _extract_topic(cmd_clean).title())
+        topic = str(ctx.get("subject") or _smart_title(_extract_topic(cmd_clean)))
         body = str(
             ctx.get("body")
             or f"Hi,\n\nI wanted to follow up regarding {topic.lower()}. Please let me know if the scheduled time works for you.\n\nBest regards,\nSent via KANNA (after your approval)"
@@ -208,7 +213,7 @@ def deterministic_plan(
         )
     # Create / schedule calendar event (WRITE — requires approval)
     elif any(k in lower for k in ("create event", "schedule a meeting", "book a meeting", "add meeting", "create meeting")):
-        title = str(ctx.get("summary") or _extract_quoted_text(cmd_clean) or _extract_topic(cmd_clean).title())
+        title = str(ctx.get("summary") or _extract_quoted_text(cmd_clean) or _smart_title(_extract_topic(cmd_clean)))
         _add_service("calendar")
         steps.append(
             PlannedStep(
@@ -244,7 +249,7 @@ def deterministic_plan(
     # Create GitHub issue (WRITE — requires approval)
     if re.search(r"\bcreate\s+(a\s+)?(?:github\s+)?issue\b", lower):
         repo = str(ctx.get("repo") or "acme/kanna-assistant")
-        title = str(ctx.get("title") or _extract_quoted_text(cmd_clean) or _extract_topic(cmd_clean).title())
+        title = str(ctx.get("title") or _extract_quoted_text(cmd_clean) or _smart_title(_extract_topic(cmd_clean)))
         body = str(ctx.get("body") or f"Created via KANNA after user approval.\n\nOriginal request: {cmd_clean}")
         _add_service("github")
         steps.append(

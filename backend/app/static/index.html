@@ -565,13 +565,13 @@
             <div class="card stat" onclick="setTab('approvals')"><div class="stat-val">${d.pending_approvals_count || 0}</div><div class="stat-lbl">Pending Approvals</div></div>
             <div class="card stat" onclick="setTab('approvals')"><div class="stat-val">${d.granted_permissions_count || 0}</div><div class="stat-lbl">Granted Scopes</div></div>
           </div>
-          ${!(d.connected_services_count) ? `
+          ${(d.connected_providers || []).length < 2 ? `
             <div class="card warn-border">
               <strong>Get started in 5 seconds</strong>
-              <p class="sub" style="margin:6px 0 12px;">No services connected yet. Connect clearly labelled Demo Mode accounts (or configure OAuth keys on the server) to test multi-service automation.</p>
+              <p class="sub" style="margin:6px 0 12px;">Connect clearly labelled Demo Mode accounts (or configure OAuth keys on the server) to test multi-service automation.</p>
               <div class="row">
-                <button class="btn btn-primary" onclick="connectDemo('google',['gmail','calendar'])">Connect Demo Google</button>
-                <button class="btn" onclick="connectDemo('github',['github'])">Connect Demo GitHub</button>
+                ${!(d.connected_providers || []).includes('google') ? `<button class="btn btn-primary" onclick="connectDemo('google',['gmail','calendar'])">Connect Demo Google</button>` : badge('Google connected')}
+                ${!(d.connected_providers || []).includes('github') ? `<button class="btn" onclick="connectDemo('github',['github'])">Connect Demo GitHub</button>` : badge('GitHub connected')}
               </div>
             </div>` : ''}
           <h2>Quick AI Commands</h2>
