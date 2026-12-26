@@ -2,6 +2,24 @@
 
 **KANNA CODE** is a security-first, cross-platform AI productivity and automation assistant built with **Flutter/Dart** (Android, iOS, Windows, Linux, macOS), **Python FastAPI**, **PostgreSQL / SQLite**, **OAuth 2.0 + PKCE**, and the **Model Context Protocol (MCP)**.
 
+[![Build & Release KANNA CODE](https://github.com/kannanekkanti-glitch/kanna-code/actions/workflows/build-releases.yml/badge.svg)](https://github.com/kannanekkanti-glitch/kanna-code/actions/workflows/build-releases.yml)
+[![Live Web App](https://img.shields.io/badge/Live%20Web%20App-kanna--code.vercel.app-4f46e5)](https://kanna-code.vercel.app)
+
+## Downloads
+
+Pre-built binaries are automatically compiled for every platform by GitHub Actions and published to [GitHub Releases](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest) (pointed at the live backend `https://kanna-code.vercel.app`).
+
+| Platform | Download | Notes |
+| --- | --- | --- |
+| **Web (Instant)** | [Open Live App](https://kanna-code.vercel.app) | Runs immediately in any browser (API Docs: [`/docs`](https://kanna-code.vercel.app/docs)) |
+| **Android** | [Download `KANNA-CODE-android.apk`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-android.apk) | Android APK (arm64/arm/x86_64 release build) |
+| **Windows (x64)** | [Download `KANNA-CODE-windows.zip`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-windows.zip) | Extract ZIP and run `kanna.exe` |
+| **macOS** | [Download `KANNA-CODE-macos.zip`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-macos.zip) | Extract ZIP and open the `.app` bundle |
+| **Linux (x64)** | [Download `KANNA-CODE-linux.tar.gz`](https://github.com/kannanekkanti-glitch/kanna-code/releases/latest/download/KANNA-CODE-linux.tar.gz) | Extract with `tar -xzf` and run `./kanna` |
+
+- **All Releases & Checksums**: https://github.com/kannanekkanti-glitch/kanna-code/releases
+- **Build Status / Logs**: https://github.com/kannanekkanti-glitch/kanna-code/actions/workflows/build-releases.yml
+
 Users issue natural language commands such as:
 - *"Prepare my daily plan using Gmail, Calendar and GitHub."*
 - *"Summarize today's important emails."*
@@ -222,7 +240,7 @@ flutter pub get
 flutter test
 ```
 
-*(Note: If you use Flutter 3.27+, replace `CardTheme(` with `CardThemeData(` in `lib/app/theme.dart` if prompted by the analyzer.)*
+*(Updated for Flutter 3.27+ with `CardThemeData`.)*
 
 ### Run & Build per Platform
 

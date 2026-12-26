@@ -109,6 +109,11 @@ class KannaController extends ChangeNotifier {
     noticeMessage = null;
   }
 
+  void dismissMessages() {
+    clearMessages();
+    notifyListeners();
+  }
+
   Future<bool> _tryRefreshToken() async {
     final rt = api.refreshToken;
     if (rt == null || rt.isEmpty) return false;

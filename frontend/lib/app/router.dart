@@ -132,10 +132,7 @@ class KannaRootShell extends StatelessWidget {
                         content: Text(controller.errorMessage!),
                         actions: [
                           TextButton(
-                            onPressed: () {
-                              controller.clearMessages();
-                              controller.notifyListeners();
-                            },
+                            onPressed: controller.dismissMessages,
                             child: const Text('Dismiss'),
                           ),
                         ],
@@ -146,10 +143,7 @@ class KannaRootShell extends StatelessWidget {
                         content: Text(controller.noticeMessage!),
                         actions: [
                           TextButton(
-                            onPressed: () {
-                              controller.clearMessages();
-                              controller.notifyListeners();
-                            },
+                            onPressed: controller.dismissMessages,
                             child: const Text('OK'),
                           ),
                         ],
