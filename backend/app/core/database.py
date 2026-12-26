@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Generator
 from typing import Any
 
@@ -34,8 +35,15 @@ def _build_engine(database_url: str) -> Engine:
     return engine
 
 
+def _resolve_database_url(raw_url: str) -> str:
+    # Vercel Functions have a read-only filesystem except /tmp
+    if os.getenv("VERCEL") and raw_url.startswith("sqlite:///./"):
+        return "sqlite:////tmp/kanna.db"
+    return raw_url
+
+
 settings = get_settings()
-engine = _build_engine(settings.database_url)
+engine = _build_engine(_resolve_database_url(settings.database_url))
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 
 

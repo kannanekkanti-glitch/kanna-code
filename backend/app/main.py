@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import AsyncIterator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from app.api import (
     routes_assistant,
@@ -21,10 +22,20 @@ from app.core.database import init_db
 from app.core.logging import configure_logging
 
 
+_db_initialized = False
+
+
+def _ensure_db_ready() -> None:
+    global _db_initialized
+    if not _db_initialized:
+        init_db()
+        _db_initialized = True
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
-    init_db()
+    _ensure_db_ready()
     yield
 
 
@@ -47,6 +58,7 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
+        _ensure_db_ready()
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -66,6 +78,12 @@ def create_app() -> FastAPI:
     app.include_router(routes_assistant.router)
     app.include_router(routes_permissions.router)
     app.include_router(routes_settings.router)
+
+    static_index = Path(__file__).resolve().parent / "static" / "index.html"
+
+    @app.get("/", include_in_schema=False)
+    def serve_web_app() -> FileResponse:
+        return FileResponse(static_index, media_type="text/html")
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, object]:
