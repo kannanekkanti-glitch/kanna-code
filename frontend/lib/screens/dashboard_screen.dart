@@ -64,28 +64,28 @@ class DashboardScreen extends StatelessWidget {
                     value: '${d['connected_services_count'] ?? 0}',
                     icon: Icons.hub_outlined,
                     color: KannaTheme.seed,
-                    onTap: () => controller.setNavIndex(2),
+                    onTap: () => controller.setNavIndex(3),
                   ),
                   _StatCard(
                     title: 'MCP Servers',
                     value: '${d['mcp_servers_connected'] ?? 0}/${d['mcp_servers_total'] ?? 0}',
                     icon: Icons.extension_outlined,
                     color: KannaTheme.secondaryAccent,
-                    onTap: () => controller.setNavIndex(3),
+                    onTap: () => controller.setNavIndex(4),
                   ),
                   _StatCard(
                     title: 'Pending Approvals',
                     value: '${d['pending_approvals_count'] ?? 0}',
                     icon: Icons.shield_outlined,
                     color: KannaTheme.warning,
-                    onTap: () => controller.setNavIndex(4),
+                    onTap: () => controller.setNavIndex(5),
                   ),
                   _StatCard(
                     title: 'Granted Scopes',
                     value: '${d['granted_permissions_count'] ?? 0}',
                     icon: Icons.verified_user_outlined,
                     color: KannaTheme.success,
-                    onTap: () => controller.setNavIndex(4),
+                    onTap: () => controller.setNavIndex(5),
                   ),
                 ],
               );
@@ -105,7 +105,7 @@ class DashboardScreen extends StatelessWidget {
                     onPressed: controller.busy
                         ? null
                         : () async {
-                            controller.setNavIndex(1);
+                            controller.setNavIndex(2);
                             await controller.executeCommand(cmd);
                           },
                   ),
@@ -132,7 +132,7 @@ class DashboardScreen extends StatelessWidget {
                   title: Text(m['command']?.toString() ?? ''),
                   subtitle: Text((m['services_involved'] as List<dynamic>? ?? const []).join(', ')),
                   trailing: StatusBadge(label: m['status']?.toString() ?? ''),
-                  onTap: () => controller.setNavIndex(5),
+                  onTap: () => controller.setNavIndex(6),
                 ),
               );
             }),

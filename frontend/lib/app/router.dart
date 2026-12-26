@@ -4,6 +4,7 @@ import '../screens/automation_history_screen.dart';
 import '../screens/chat_command_screen.dart';
 import '../screens/connected_services_screen.dart';
 import '../screens/dashboard_screen.dart';
+import '../screens/ide_workspace_screen.dart';
 import '../screens/mcp_manager_screen.dart';
 import '../screens/permission_approval_screen.dart';
 import '../screens/settings_screen.dart';
@@ -38,6 +39,7 @@ class KannaRootShell extends StatelessWidget {
     }
 
     final screens = [
+      IDEWorkspaceScreen(controller: controller),
       DashboardScreen(controller: controller),
       ChatCommandScreen(controller: controller),
       ConnectedServicesScreen(controller: controller),
@@ -49,6 +51,7 @@ class KannaRootShell extends StatelessWidget {
 
     final pending = controller.pendingApprovalsCount;
     final destinations = [
+      const NavigationDestination(icon: Icon(Icons.code_outlined), selectedIcon: Icon(Icons.code), label: 'IDE'),
       const NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard), label: 'Dashboard'),
       const NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), selectedIcon: Icon(Icons.auto_awesome), label: 'Assistant'),
       const NavigationDestination(icon: Icon(Icons.hub_outlined), selectedIcon: Icon(Icons.hub), label: 'Services'),

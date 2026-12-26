@@ -57,6 +57,11 @@ class Settings(BaseSettings):
     mcp_request_timeout_seconds: float = 20.0
     mcp_max_retries: int = 2
 
+    # IDE Workspace & Terminal settings
+    workspace_root: str = ""
+    enable_local_terminal: bool = False
+    terminal_timeout_seconds: int = 20
+
     # Lifetimes
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 14

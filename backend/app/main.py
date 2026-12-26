@@ -16,6 +16,7 @@ from app.api import (
     routes_permissions,
     routes_services,
     routes_settings,
+    routes_workspace,
 )
 from app.core.config import get_settings
 from app.core.database import init_db
@@ -83,6 +84,7 @@ def create_app() -> FastAPI:
     app.include_router(routes_assistant.router)
     app.include_router(routes_permissions.router)
     app.include_router(routes_settings.router)
+    app.include_router(routes_workspace.router)
 
     static_index = Path(__file__).resolve().parent / "static" / "index.html"
 
