@@ -87,7 +87,7 @@
     .between { justify-content: space-between; }
     .btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 600; font-size: 13px;
     }
     .btn:hover:not(:disabled) { border-color: var(--primary); }
     .btn:disabled { opacity: .55; cursor: not-allowed; }
@@ -340,7 +340,20 @@
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       document.getElementById('sidebar-user').textContent = state.user.email;
-      await refreshAll();
+      document.getElementById('sidebar-user').title = state.user.email;
+      render();
+      try {
+        await refreshAll();
+      } catch (err) {
+        if (/401|unavailable|expired|authentication/i.test(err.message)) {
+          await logout();
+          const errEl = document.getElementById('auth-banner');
+          errEl.textContent = 'Session could not be loaded. Please sign in again.';
+          errEl.classList.remove('hidden');
+        } else {
+          showBanner(`Failed to load dashboard data: ${err.message}`, 'err');
+        }
+      }
     }
 
     function setTab(tab) {

@@ -11,8 +11,8 @@ python-jose[cryptography]>=3.3.0
 jsonschema>=4.23.0
 mcp>=1.6.0
 python-multipart>=0.0.12
-# Optional PostgreSQL driver (uncomment for PostgreSQL):
-# psycopg[binary]>=3.2.0
+# PostgreSQL driver (required for Supabase / production Postgres):
+psycopg[binary]>=3.2.0
 # Dev / testing:
 pytest>=8.3.0
 pytest-asyncio>=0.24.0

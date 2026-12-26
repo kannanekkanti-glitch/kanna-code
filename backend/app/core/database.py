@@ -17,13 +17,19 @@ class Base(DeclarativeBase):
 
 def _build_engine(database_url: str) -> Engine:
     connect_args: dict[str, Any] = {}
+    engine_kwargs: dict[str, Any] = {"future": True, "pool_pre_ping": True}
     if database_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+    elif database_url.startswith("postgresql+psycopg://"):
+        # Safe for Supabase PgBouncer transaction pooler + serverless concurrency
+        connect_args["prepare_threshold"] = None
+        engine_kwargs["pool_size"] = 2
+        engine_kwargs["max_overflow"] = 3
+        engine_kwargs["pool_recycle"] = 300
     engine = create_engine(
         database_url,
         connect_args=connect_args,
-        future=True,
-        pool_pre_ping=True,
+        **engine_kwargs,
     )
     if database_url.startswith("sqlite"):
         @event.listens_for(engine, "connect")
@@ -36,10 +42,15 @@ def _build_engine(database_url: str) -> Engine:
 
 
 def _resolve_database_url(raw_url: str) -> str:
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        url = "postgresql+psycopg://" + url[len("postgres://"):]
+    elif url.startswith("postgresql://") and "+psycopg" not in url:
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
     # Vercel Functions have a read-only filesystem except /tmp
-    if os.getenv("VERCEL") and raw_url.startswith("sqlite:///./"):
+    if os.getenv("VERCEL") and url.startswith("sqlite:///./"):
         return "sqlite:////tmp/kanna.db"
-    return raw_url
+    return url
 
 
 settings = get_settings()

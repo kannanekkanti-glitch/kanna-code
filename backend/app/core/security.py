@@ -199,10 +199,11 @@ def validate_remote_url(url: str, *, allow_private_network: bool = False, allow_
     # Resolve IP literals directly first
     try:
         ip = ipaddress.ip_address(hostname)
+    except ValueError:
+        ip = None
+    if ip is not None:
         _check_ip_allowed(ip, allow_private_network=allow_private_network)
         return url.strip()
-    except ValueError:
-        pass
 
     # Resolve DNS hostname safely when checking against private/link-local/metadata ranges
     if hostname in {"localhost"}:
@@ -212,14 +213,19 @@ def validate_remote_url(url: str, *, allow_private_network: bool = False, allow_
 
     try:
         infos = socket.getaddrinfo(hostname, parsed.port or (443 if parsed.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
-        for info in infos:
-            addr = info[4][0]
-            ip = ipaddress.ip_address(addr)
-            _check_ip_allowed(ip, allow_private_network=allow_private_network)
-    except socket.gaierror:
-        # In offline/sandboxed tests or unresolvable domains, allow explicit test validation only if non-private syntax
+    except (socket.gaierror, OSError):
+        # In serverless/offline environments or unresolvable domains, allow explicit validation only if non-internal syntax
         if hostname.endswith((".local", ".internal", ".localhost")):
             raise SSRFBlockedError(f"Access to internal domain '{hostname}' is blocked.")
+        return url.strip()
+
+    for info in infos:
+        addr = info[4][0]
+        try:
+            resolved_ip = ipaddress.ip_address(addr)
+        except ValueError:
+            continue
+        _check_ip_allowed(resolved_ip, allow_private_network=allow_private_network)
 
     return url.strip()
 

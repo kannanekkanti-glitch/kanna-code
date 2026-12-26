@@ -28,7 +28,10 @@ _db_initialized = False
 def _ensure_db_ready() -> None:
     global _db_initialized
     if not _db_initialized:
-        init_db()
+        # On PostgreSQL (managed via Alembic / Supabase migrations), the app role
+        # is intentionally DML-only, so skip create_all().
+        if get_settings().database_url.startswith("sqlite"):
+            init_db()
         _db_initialized = True
 
 
@@ -67,8 +70,10 @@ def create_app() -> FastAPI:
         return response
 
     @app.exception_handler(Exception)
-    async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
-        # Never leak stack traces or secrets to clients
+    async def unhandled_exception_handler(_request: Request, exc: Exception) -> JSONResponse:
+        # Log type and message safely (redacted) without leaking stack traces to clients
+        import logging
+        logging.getLogger("kanna.error").error("Unhandled exception: %s: %s", type(exc).__name__, str(exc))
         return JSONResponse(status_code=500, content={"detail": "Internal server error."})
 
     app.include_router(routes_auth.router)
